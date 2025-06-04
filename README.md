@@ -1,121 +1,95 @@
-# Decentralized Voting System
+# Smart Voting System DApp
 
-A secure and transparent voting platform built with Next.js, Solidity, and Ethereum. This DApp allows for time-bound voting with real-time updates and a beautiful user interface.
+A decentralized voting application built with Ethereum, Solidity, and Next.js. This application allows users to create and participate in a secure, transparent voting process on the blockchain.
 
 ## Features
 
-- ⚡ Time-bound voting system
-- 🔒 Secure voting mechanism
-- 👥 Candidate management
-- 📊 Real-time vote tracking
-- 🎨 Beautiful, responsive UI
-- 🦊 MetaMask integration
-- 👑 Admin controls
-- 📱 Mobile-friendly design
-
-## Tech Stack
-
-- **Frontend**: Next.js, TailwindCSS, TypeScript
-- **Blockchain**: Solidity, Hardhat, Ethers.js
-- **Wallet Integration**: WalletConnect, ConnectKit
-- **UI Components**: Headless UI, Hero Icons
-- **Form Handling**: React Hook Form
-- **Date Handling**: Moment.js
+- **Create Candidates**: Admin can add candidates to the ballot
+- **Secure Voting**: Each address can only vote once
+- **Real-time Results**: See voting results update in real-time
+- **Admin Controls**: Start and stop the voting process
+- **MetaMask Integration**: Easy connection with MetaMask wallet
+- **Responsive UI**: Beautiful interface that works on all devices
 
 ## Prerequisites
 
-- Node.js 16+ and npm
-- MetaMask or any Web3 wallet
-- Ganache (for local development)
+- [Node.js](https://nodejs.org/) (v16 or later)
+- [Ganache](https://trufflesuite.com/ganache/) - Local Ethereum blockchain
+- [MetaMask](https://metamask.io/) - Browser extension wallet
+- [Truffle](https://trufflesuite.com/truffle/) - Ethereum development framework
 
-## Getting Started
+## Setup Instructions
 
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd voting-dapp
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env` file in the root directory and add your configuration:
-   ```
-   NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID="your_walletconnect_project_id"
-   SEPOLIA_URL="your_sepolia_url"
-   PRIVATE_KEY="your_private_key"
-   ETHERSCAN_API_KEY="your_etherscan_api_key"
-   ```
-
-4. Compile the smart contract:
-   ```bash
-   npx hardhat compile
-   ```
-
-5. Deploy the contract:
-   ```bash
-   # For local deployment
-   npx hardhat run scripts/deploy.ts --network localhost
-   
-   # For Sepolia deployment
-   npx hardhat run scripts/deploy.ts --network sepolia
-   ```
-
-6. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-7. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Smart Contract
-
-The voting system smart contract includes the following features:
-
-- Time-bound voting period
-- Secure vote casting
-- Candidate management
-- Vote tracking
-- Admin controls
-
-## Development
-
-### Directory Structure
-
-```
-voting-dapp/
-├── contracts/           # Smart contracts
-├── scripts/            # Deployment scripts
-├── src/
-│   ├── app/           # Next.js app directory
-│   ├── components/    # React components
-│   └── styles/        # CSS styles
-├── test/              # Contract tests
-└── hardhat.config.ts  # Hardhat configuration
-```
-
-### Testing
-
-Run the test suite:
+### 1. Clone the repository
 
 ```bash
-npx hardhat test
+git clone <repository-url>
+cd Smart\ Voting\ System
 ```
 
-### Deployment
+### 2. Install dependencies
 
-1. Update the contract address in your frontend after deployment
-2. Verify the contract on Etherscan (if deployed to testnet/mainnet):
-   ```bash
-   npx hardhat verify --network sepolia DEPLOYED_CONTRACT_ADDRESS
-   ```
+```bash
+# Install Truffle globally if you haven't already
+npm install -g truffle
 
-## Contributing
+# Install project dependencies
+npm install
+cd frontend
+npm install
+```
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+### 3. Start Ganache
+
+Launch Ganache and make sure it's running on port 7545.
+
+### 4. Compile and deploy smart contracts
+
+```bash
+# From the root directory
+truffle compile
+truffle migrate --reset
+```
+
+### 5. Configure MetaMask
+
+- Connect MetaMask to your local Ganache blockchain (usually http://localhost:7545)
+- Import a Ganache account using its private key
+
+### 6. Start the frontend application
+
+```bash
+# From the frontend directory
+npm run dev
+```
+
+### 7. Access the application
+
+Open your browser and navigate to http://localhost:3000
+
+## Usage
+
+1. **Connect Wallet**: Click the "Connect MetaMask" button to connect your wallet
+2. **Admin Functions** (only available to the contract owner):
+   - Add candidates
+   - Start and stop the voting process
+3. **Voting**: Once voting is open, select a candidate to cast your vote
+4. **View Results**: See real-time voting results
+
+## Project Structure
+
+- `/contracts`: Solidity smart contracts
+- `/migrations`: Truffle migration scripts
+- `/frontend`: Next.js frontend application
+  - `/app`: Next.js app directory
+  - `/app/components`: React components
+  - `/app/utils`: Utility functions for web3 interaction
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT
+
+## Acknowledgments
+
+- Built with Truffle, Solidity, Next.js, and TailwindCSS
+- Inspired by blockchain voting systems and decentralized applications
