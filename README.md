@@ -1,5 +1,22 @@
 # Smart Voting System DApp
 
+## Live demo
+
+**https://smart-voting-system-flame.vercel.app**
+
+The hosted demo is the `frontend/` Next.js app. It has two modes, switchable from the banner at the top of every page:
+
+- **Simulated chain** (default when no wallet is installed): the exact rules of `contracts/Voting.sol` (owner-only admin, one vote per address, open/close voting, public tally) run client-side and the state is stored in your browser's `localStorage`. You can switch between demo wallets, cast votes, get a transaction-style receipt, inspect the ledger and administer the poll as the owner.
+- **Wallet mode** (when MetaMask or another EIP-1193 wallet is present): the UI talks to a real `Voting` deployment through ethers v6. Paste the contract address printed by `truffle migrate` on the Admin page.
+
+Run the front end locally:
+
+```bash
+cd frontend
+npm install
+npm run dev      # http://localhost:3000
+```
+
 A decentralized voting application built with Ethereum, Solidity, and Next.js. This application allows users to create and participate in a secure, transparent voting process on the blockchain.
 
 ## Features
